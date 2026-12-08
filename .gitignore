@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets (NEVER commit these)
+.env
+*.key
+*token*
+
+# Data and model artifacts (too large / not for Git)
+data/*
+!data/.gitkeep
+models/*
+!models/.gitkeep
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+
+# Experiment tracking
+mlruns/
+wandb/
+
+# OS / editor
+.DS_Store
+.vscode/
