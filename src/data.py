@@ -38,3 +38,23 @@ def count_overlap(df_a: pd.DataFrame, df_b: pd.DataFrame, normalizer=None, col: 
     f = normalizer or (lambda x: x)
     keys_b = {f(t) for t in df_b[col]}
     return sum(f(t) in keys_b for t in df_a[col])
+
+
+def dedupe_by_text(df: pd.DataFrame, col: str = "text"):
+    """Keep the first row for each normalized text. Returns (df, n_removed)."""
+    key = df[col].map(normalize_for_overlap)
+    keep = ~key.duplicated(keep="first")
+    return df[keep].reset_index(drop=True), int((~keep).sum())
+
+
+def drop_rows_seen_in(df: pd.DataFrame, reference_dfs, col: str = "text"):
+    """Drop rows whose normalized text appears in any reference DataFrame.
+
+    Used to remove training rows that also appear in the untouchable test set.
+    Returns (df, n_removed).
+    """
+    seen = set()
+    for ref in reference_dfs:
+        seen |= {normalize_for_overlap(t) for t in ref[col]}
+    drop = df[col].map(normalize_for_overlap).isin(seen)
+    return df[~drop].reset_index(drop=True), int(drop.sum())
