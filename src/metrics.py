@@ -7,10 +7,15 @@ from sklearn.metrics import (
 )
 
 
-def compute_metrics(y_true, y_pred) -> dict:
-    """Accuracy plus macro-averaged precision, recall and F1."""
+def compute_metrics(y_true, y_pred, labels=None) -> dict:
+    """Accuracy plus macro-averaged precision, recall and F1.
+
+    labels: optional list of class ids to average over. Pass this when y_pred can
+    contain invalid ids (e.g. -1 for an unparseable LLM answer) so they count as
+    misses but never as an extra class.
+    """
     precision, recall, f1, _ = precision_recall_fscore_support(
-        y_true, y_pred, average="macro", zero_division=0
+        y_true, y_pred, labels=labels, average="macro", zero_division=0
     )
     return {
         "accuracy": float(accuracy_score(y_true, y_pred)),
