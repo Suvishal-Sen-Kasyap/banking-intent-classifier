@@ -1,0 +1,24 @@
+{
+  "model": "tfidf_logreg",
+  "split_evaluated": "validation",
+  "config": {
+    "ngram": [
+      1,
+      2
+    ],
+    "C": 10,
+    "class_weight": null
+  },
+  "val_metrics": {
+    "accuracy": 0.8837675350701403,
+    "macro_precision": 0.8940829789630733,
+    "macro_recall": 0.8858316449468272,
+    "macro_f1": 0.8867252315390535
+  },
+  "latency_ms_single_mean": 5.204,
+  "latency_ms_single_p95": 5.677,
+  "latency_ms_per_example_batch": 0.0243,
+  "model_size_mb": 13.8,
+  "hardware": "Colab CPU runtime",
+  "sklearn": "1.6.1"
+}
