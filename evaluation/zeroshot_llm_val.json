@@ -1,0 +1,32 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "split_evaluated": "validation (5 per class, 385 examples)",
+  "prompt": "zero-shot v1: instruction + 77 intent names, greedy decoding, max_new_tokens=16",
+  "val_metrics": {
+    "accuracy": 0.5402597402597402,
+    "macro_precision": 0.5820726953018286,
+    "macro_recall": 0.5402597402597403,
+    "macro_f1": 0.523898792405286
+  },
+  "val_metrics_strict_exact_only": {
+    "accuracy": 0.5324675324675324,
+    "macro_precision": 0.575579188808322,
+    "macro_recall": 0.5324675324675324,
+    "macro_f1": 0.5168149671396425
+  },
+  "parse_counts": {
+    "exact": 369,
+    "invalid": 12,
+    "fuzzy": 4
+  },
+  "latency_ms_mean": 408.1,
+  "latency_ms_p95": 743.0,
+  "gpu_peak_memory_gb": 6.35,
+  "model_params_b": 3.09,
+  "weights_fp16_gb": 6.2,
+  "api_cost_usd": 0.0,
+  "hardware": "Tesla T4",
+  "transformers": "5.24.1",
+  "torch": "2.14.1+cu130"
+}
